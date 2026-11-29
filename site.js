@@ -119,12 +119,17 @@
   /* ---------- theme + shared page chrome ---------- */
   const applyShell = ({ settings: s, artworks }) => {
     const root = document.documentElement.style;
-    root.setProperty('--paper', hex(s.backgroundColor, DEFAULTS.backgroundColor));
-    root.setProperty('--header-background', hex(s.headerBackgroundColor, DEFAULTS.headerBackgroundColor));
-    root.setProperty('--ink', hex(s.textColor, DEFAULTS.textColor));
-    root.setProperty('--header-text', hex(s.headerTextColor, DEFAULTS.headerTextColor));
-    root.setProperty('--active', hex(s.activeColor, DEFAULTS.activeColor));
-    root.setProperty('--text-scale', String(s.textSizePercent / 100));
+    const theme = {
+      '--paper': hex(s.backgroundColor, DEFAULTS.backgroundColor),
+      '--header-background': hex(s.headerBackgroundColor, DEFAULTS.headerBackgroundColor),
+      '--ink': hex(s.textColor, DEFAULTS.textColor),
+      '--header-text': hex(s.headerTextColor, DEFAULTS.headerTextColor),
+      '--active': hex(s.activeColor, DEFAULTS.activeColor),
+      '--text-scale': String(s.textSizePercent / 100),
+    };
+    Object.entries(theme).forEach(([k, v]) => root.setProperty(k, v));
+    try { localStorage.setItem('bha_theme', JSON.stringify(theme)); } catch (e) { /* private mode */ }
+    document.documentElement.classList.remove('theme-pending');
 
     const name = clean(s.siteName, DEFAULTS.siteName);
     const tagline = clean(s.tagline, DEFAULTS.tagline);
@@ -409,6 +414,7 @@
       else if (page === 'detail') initDetail(data);
     } catch (err) {
       console.error(err);
+      document.documentElement.classList.remove('theme-pending');
       if (target) target.replaceChildren(errorBlock(err.message, boot));
     }
   };

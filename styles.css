@@ -202,3 +202,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #bb4e3b; outline-offs
 .detail-note { padding-top: 10px; border-top: 1px solid var(--rule); }
 .detail-note .overline { display: none; }
 .detail-note p { margin: 12px 0 0; font: calc(17px * var(--text-scale))/1.8 var(--font-serif); overflow-wrap: anywhere; }
+
+/* No flash of default colors: the page appears once the saved colors are applied. */
+html { background: var(--paper); }
+body { transition: opacity .25s ease; }
+html.theme-pending body { opacity: 0; }
